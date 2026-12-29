@@ -16,7 +16,10 @@
 - `styles/base.css`
 - `styles/layout.css`
 - `styles/components.css`
+- `styles/sidebar.css`
+- `styles/home.css`
 - `styles/feed.css`
+- `styles/rail.css`
 - `styles/views.css`
 - `styles/responsive.css`
 - `styles/animations.css`

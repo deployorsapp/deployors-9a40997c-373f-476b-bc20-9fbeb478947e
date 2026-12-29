@@ -10,19 +10,26 @@
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/layout.css">
 <link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/sidebar.css">
+<link rel="stylesheet" href="styles/home.css">
 <link rel="stylesheet" href="styles/feed.css">
+<link rel="stylesheet" href="styles/rail.css">
 <link rel="stylesheet" href="styles/views.css">
 <link rel="stylesheet" href="styles/responsive.css">
 <link rel="stylesheet" href="styles/animations.css">
 </head>
 <body>
-<header class="bf-head">
- <div class="wrap head-inner">
-  <a class="logo" href="#top" aria-label="لَمّة، العودة للرئيسية">
+<header class="topbar">
+ <div class="top-inner">
+  <a class="brand" href="#top" aria-label="لَمّة، العودة للرئيسية">
    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 10A15 15 0 1 0 29 38" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><path d="M19 10A15 15 0 1 1 19 38" fill="none" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="var(--accent)"/></svg>
    <span><strong>LAMMA</strong><small>لَمّة</small></span>
   </a>
-  <form class="search-box head-search" id="global-search" role="search"><i data-icon="search" aria-hidden="true"></i><input name="q" aria-label="البحث في المنشورات والمواضيع" placeholder="ابحث في لَمّة عن فكرة أو موضوع"><button class="icon-btn" type="submit" aria-label="بحث"><i data-icon="arrow-left" aria-hidden="true"></i></button></form>
+  <form class="search head-search" id="global-search" role="search">
+   <i data-icon="search" aria-hidden="true"></i>
+   <input name="q" aria-label="البحث في المنشورات والمواضيع" placeholder="ابحث عن فكرة أو موضوع">
+   <button class="icon-btn" type="submit" aria-label="بحث"><i data-icon="arrow-left" aria-hidden="true"></i></button>
+  </form>
   <div class="head-actions">
    <button class="icon-btn" type="button" data-open-info="notifications" aria-label="الإشعارات"><i data-icon="bell" aria-hidden="true"></i></button>
    <button class="icon-btn" type="button" data-open-info="messages" aria-label="الرسائل"><i data-icon="message-square" aria-hidden="true"></i></button>
@@ -32,56 +39,71 @@
  </div>
 </header>
 <div id="top"></div>
-<div class="wrap shell">
+<div class="app-shell">
  <aside class="sidebar" aria-label="القائمة الجانبية">
-  <nav class="nav-list">
-   <button class="nav-item active" type="button" data-go="home"><i data-icon="house" aria-hidden="true"></i>الرئيسية</button>
-   <button class="nav-item" type="button" data-go="feed"><i data-icon="rss" aria-hidden="true"></i>الموجز</button>
-   <button class="nav-item" type="button" data-go="explore"><i data-icon="compass" aria-hidden="true"></i>استكشاف</button>
-   <button class="nav-item" type="button" data-go="profile"><i data-icon="user" aria-hidden="true"></i>الملف الشخصي</button>
-   <button class="nav-item" type="button" data-go="account"><i data-icon="settings" aria-hidden="true"></i>حسابي</button>
-  </nav>
-  <div class="side-note"><strong>مساحة تجمعنا</strong>شارك فكرة، واكتشف أحاديث تستحق المتابعة.</div>
+  <div class="sidebar-card">
+   <p class="side-caption">مساحتك في لَمّة</p>
+   <nav class="nav-list">
+    <button class="nav-item active" type="button" data-go="home"><i data-icon="house" aria-hidden="true"></i>الرئيسية</button>
+    <button class="nav-item" type="button" data-go="feed"><i data-icon="rss" aria-hidden="true"></i>الموجز</button>
+    <button class="nav-item" type="button" data-go="explore"><i data-icon="compass" aria-hidden="true"></i>استكشاف</button>
+    <button class="nav-item" type="button" data-go="profile"><i data-icon="user" aria-hidden="true"></i>الملف الشخصي</button>
+    <button class="nav-item" type="button" data-go="account"><i data-icon="settings" aria-hidden="true"></i>حسابي</button>
+   </nav>
+   <div class="side-bottom"><b>المكان لك</b>شارك ما يشغلك، واكتشف أحاديث جديدة.</div>
+  </div>
  </aside>
  <main class="main">
   <section data-view="home" class="active" aria-labelledby="home-title">
-   <div class="hero-strip"><span class="eyebrow">أهلًا بك في لَمّة</span><h1 id="home-title">كل فكرة تبدأ <em>بلَمّة.</em></h1><p>مساحة للأفكار والحوارات التي تقرّب الناس من بعضهم.</p></div>
-   <div class="section-title"><h2>قصص للّمة</h2><small>أمثلة للعرض</small></div>
+   <div class="welcome">
+    <div><span class="eyebrow">مساحة تجمعنا</span><h1 id="home-title">أفكارنا أحلى <em>في لَمّة.</em></h1><p>شارك فكرة، افتح حوارًا، واكتشف ما يهم المجتمع من حولك.</p></div>
+    <div class="welcome-art" aria-hidden="true"><span></span></div>
+   </div>
+   <div class="section-row"><h2>قصص للّمة</h2><small>أمثلة للعرض</small></div>
    <div class="stories" aria-label="القصص">
-    <button class="story" type="button" data-story="أفكار"><span class="story-ring"><span class="avatar">ف</span></span><span>أفكار</span></button>
-    <button class="story" type="button" data-story="إبداع"><span class="story-ring"><span class="avatar">إ</span></span><span>إبداع</span></button>
-    <button class="story" type="button" data-story="مجتمع"><span class="story-ring"><span class="avatar">م</span></span><span>مجتمع</span></button>
-    <button class="story" type="button" data-story="قراءة"><span class="story-ring"><span class="avatar">ق</span></span><span>قراءة</span></button>
+    <button class="story" type="button" data-story="أفكار"><img data-photo="books" alt=""><span class="avatar">ف</span><b>أفكار</b></button>
+    <button class="story" type="button" data-story="إبداع"><img data-photo="camera" alt=""><span class="avatar">إ</span><b>إبداع</b></button>
+    <button class="story" type="button" data-story="مجتمع"><img data-photo="cafe-interior" alt=""><span class="avatar">م</span><b>مجتمع</b></button>
+    <button class="story" type="button" data-story="قراءة"><img data-photo="laptop-desk" alt=""><span class="avatar">ق</span><b>قراءة</b></button>
    </div>
    <form class="composer panel" id="composer" data-social-composer>
     <div class="composer-top"><span class="avatar" aria-hidden="true">ل</span><textarea name="text" maxlength="2000" required aria-label="نص المنشور" placeholder="وش الفكرة اللي ودك تشاركها؟"></textarea></div>
-    <div class="composer-actions"><label><span class="muted">الموضوع</span> <select name="group" aria-label="موضوع المنشور"><option>عام</option><option>إبداع</option><option>معرفة</option><option>حياة يومية</option></select></label><button class="btn primary" type="submit">نشر <i data-icon="arrow-left" aria-hidden="true"></i></button></div>
+    <div class="composer-actions">
+     <label><span class="muted">الموضوع</span> <select name="group" aria-label="موضوع المنشور"><option>عام</option><option>إبداع</option><option>معرفة</option><option>حياة يومية</option></select></label>
+     <button class="btn primary" type="submit">نشر <i data-icon="arrow-left" aria-hidden="true"></i></button>
+    </div>
     <p class="status" id="composer-note" role="status"></p>
    </form>
-   <div class="section-title"><h2>أحدث الأحاديث</h2><button type="button" class="text-btn" data-go="feed">عرض الموجز</button></div>
+   <div class="section-row"><h2>أحدث الأحاديث</h2><button type="button" class="text-btn" data-go="feed">عرض الموجز</button></div>
    <p class="status" id="feed-note" role="status">جارٍ تحميل المنشورات…</p>
    <div class="post-list" id="home-feed" data-social-feed><div class="empty">تظهر المنشورات هنا عند تحميل الموجز.</div></div>
   </section>
   <section data-view="feed" aria-labelledby="feed-title">
-   <div class="view-head"><div><span class="eyebrow">من المجتمع</span><h2 id="feed-title">الموجز</h2><p>أفكار وأحاديث في مكان واحد.</p></div><button type="button" class="btn" data-refresh><i data-icon="refresh-cw" aria-hidden="true"></i>تحديث</button></div>
+   <div class="view-heading"><div><span class="eyebrow">من المجتمع</span><h2 id="feed-title">الموجز</h2><p>أفكار وأحاديث في مكان واحد.</p></div><button type="button" class="btn" data-refresh><i data-icon="refresh-cw" aria-hidden="true"></i>تحديث</button></div>
    <div class="post-list" id="full-feed"><div class="empty">تظهر المنشورات هنا عند تحميل الموجز.</div></div>
   </section>
   <section data-view="explore" aria-labelledby="explore-title" data-social-search>
    <div class="explore-banner"><span class="eyebrow">مساحة الاكتشاف</span><h2 id="explore-title">فكرة تفتح حديثًا جديدًا.</h2><p>ابحث عن موضوع يهمك، أو استكشف ما يشاركه المجتمع.</p></div>
-   <div class="filter-row"><label class="search-box"><i data-icon="search" aria-hidden="true"></i><input id="explore-search" type="search" placeholder="ابحث بالموضوع أو محتوى المنشور" aria-label="البحث في الاستكشاف"></label><label><span class="muted">الترتيب</span><select id="sort" aria-label="ترتيب النتائج"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option><option value="likes">الأكثر تفاعلًا</option></select></label></div>
-   <div class="filters" data-social-groups role="group" aria-label="تصفية الموضوع"><button class="chip active" type="button" data-filter="الكل">الكل</button><button class="chip" type="button" data-filter="عام">عام</button><button class="chip" type="button" data-filter="إبداع">إبداع</button><button class="chip" type="button" data-filter="معرفة">معرفة</button><button class="chip" type="button" data-filter="حياة يومية">حياة يومية</button></div>
-   <div class="section-title"><h2>نتائج الاستكشاف</h2><small id="result-count"></small></div>
+   <div class="filter-row">
+    <label class="search"><i data-icon="search" aria-hidden="true"></i><input id="explore-search" type="search" placeholder="ابحث بالموضوع أو محتوى المنشور" aria-label="البحث في الاستكشاف"></label>
+    <label><span class="muted">الترتيب</span><select id="sort" aria-label="ترتيب النتائج"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option><option value="likes">الأكثر تفاعلًا</option></select></label>
+   </div>
+   <div class="filters" data-social-groups role="group" aria-label="تصفية الموضوع">
+    <button class="chip active" type="button" data-filter="الكل">الكل</button><button class="chip" type="button" data-filter="عام">عام</button><button class="chip" type="button" data-filter="إبداع">إبداع</button><button class="chip" type="button" data-filter="معرفة">معرفة</button><button class="chip" type="button" data-filter="حياة يومية">حياة يومية</button>
+   </div>
+   <div class="section-row"><h2>نتائج الاستكشاف</h2><small id="result-count"></small></div>
    <div class="post-list" id="explore-feed"><div class="empty">تظهر النتائج هنا عند تحميل الموجز.</div></div>
   </section>
   <section data-view="profile" aria-labelledby="profile-title" data-social-view>
-   <div class="view-head"><div><span class="eyebrow">مساحتك</span><h2 id="profile-title">الملف الشخصي</h2></div><button class="btn small" type="button" data-go="account">إدارة الحساب</button></div>
+   <div class="view-heading"><div><span class="eyebrow">مساحتك</span><h2 id="profile-title">الملف الشخصي</h2></div><button class="btn small" type="button" data-go="account">إدارة الحساب</button></div>
    <div class="panel"><div class="profile-cover"></div><div class="profile-body"><div class="avatar" id="profile-avatar">ل</div><h2 id="profile-name">الملف الشخصي</h2><p class="muted" id="profile-description">سجّل دخولك لعرض منشوراتك.</p></div></div>
-   <div class="section-title"><h2>المنشورات</h2></div><div class="post-list" id="profile-feed"><div class="empty">لا توجد منشورات لعرضها.</div></div>
+   <div class="section-row"><h2>المنشورات</h2></div>
+   <div class="post-list" id="profile-feed"><div class="empty">لا توجد منشورات لعرضها.</div></div>
   </section>
   <section data-view="account" aria-labelledby="account-title">
-   <div class="view-head"><div><span class="eyebrow">أهلًا بك</span><h2 id="account-title">حسابك في لَمّة</h2><p>انضم للحوار واحتفظ بمنشوراتك في مكان واحد.</p></div></div>
+   <div class="view-heading"><div><span class="eyebrow">أهلًا بك</span><h2 id="account-title">حسابك في لَمّة</h2><p>انضم للحوار واحتفظ بمنشوراتك في مكان واحد.</p></div></div>
    <div class="panel auth-panel">
-    <div id="signed-in" hidden><h3>أنت مسجّل الدخول</h3><p class="muted">يمكنك نشر أفكارك والتفاعل مع المجتمع.</p><div class="divider"></div><button type="button" class="btn" id="signout"><i data-icon="log-out" aria-hidden="true"></i>تسجيل الخروج</button></div>
+    <div id="signed-in" hidden><h3>أنت مسجّل الدخول</h3><p class="muted">يمكنك نشر أفكارك والتفاعل مع المجتمع.</p><br><button type="button" class="btn" id="signout"><i data-icon="log-out" aria-hidden="true"></i>تسجيل الخروج</button></div>
     <div id="signed-out">
      <div class="auth-tabs" role="group" aria-label="اختيار إجراء الحساب"><button type="button" class="btn small active" data-auth-mode="signin">دخول</button><button type="button" class="btn small" data-auth-mode="signup">حساب جديد</button><button type="button" class="btn small" data-auth-mode="forgot">نسيت كلمة المرور</button></div>
      <form id="auth-form" class="form-stack">
@@ -96,14 +118,24 @@
    </div>
   </section>
  </main>
- <aside class="aside" aria-label="اكتشف المزيد">
-  <div class="panel aside-block"><div class="aside-title"><h2>حسابات مقترحة</h2></div><div id="suggestions"><div class="empty">ستظهر هنا حسابات من منشورات المجتمع.</div></div></div>
-  <div class="panel aside-block"><div class="aside-title"><h2>مواضيع للاستكشاف</h2><i data-icon="hash" aria-hidden="true"></i></div><div id="topics"><button type="button" class="trend" data-topic="إبداع"><span><b>إبداع</b><small>اكتشف الأفكار</small></span></button><button type="button" class="trend" data-topic="معرفة"><span><b>معرفة</b><small>أحاديث تستحق القراءة</small></span></button><button type="button" class="trend" data-topic="حياة يومية"><span><b>حياة يومية</b><small>من تفاصيل المجتمع</small></span></button></div></div>
-  <p class="muted" style="font-size:.78rem">لَمّة · مساحة تجمع الأفكار والناس</p>
+ <aside class="rail" aria-label="اكتشف المزيد">
+  <div class="panel rail-card"><div class="rail-title"><h2>حسابات مقترحة</h2><i data-icon="users" aria-hidden="true"></i></div><div id="suggestions"><div class="empty">ستظهر هنا حسابات من منشورات المجتمع.</div></div></div>
+  <div class="panel rail-card"><div class="rail-title"><h2>مواضيع للاستكشاف</h2><i data-icon="hash" aria-hidden="true"></i></div>
+   <button type="button" class="trend" data-topic="إبداع"><span><b>إبداع</b><small>اكتشف الأفكار</small></span></button>
+   <button type="button" class="trend" data-topic="معرفة"><span><b>معرفة</b><small>أحاديث تستحق القراءة</small></span></button>
+   <button type="button" class="trend" data-topic="حياة يومية"><span><b>حياة يومية</b><small>من تفاصيل المجتمع</small></span></button>
+  </div>
+  <p class="rail-note">لَمّة · مساحة تجمع الأفكار والناس</p>
  </aside>
 </div>
-<nav class="bottom-nav" aria-label="التنقل على الجوال"><button type="button" class="active" data-go="home"><i data-icon="house" aria-hidden="true"></i>الرئيسية</button><button type="button" data-go="feed"><i data-icon="rss" aria-hidden="true"></i>الموجز</button><button type="button" data-go="explore"><i data-icon="compass" aria-hidden="true"></i>استكشاف</button><button type="button" data-go="profile"><i data-icon="user" aria-hidden="true"></i>ملفي</button><button type="button" data-go="account"><i data-icon="settings" aria-hidden="true"></i>حسابي</button></nav>
-<footer class="site-footer"><div class="wrap"><span>© LAMMA – لَمّة</span><span>مساحة للأفكار والحوارات.</span></div></footer>
+<nav class="bottom-nav" aria-label="التنقل على الجوال">
+ <button type="button" class="active" data-go="home"><i data-icon="house" aria-hidden="true"></i>الرئيسية</button>
+ <button type="button" data-go="feed"><i data-icon="rss" aria-hidden="true"></i>الموجز</button>
+ <button type="button" data-go="explore"><i data-icon="compass" aria-hidden="true"></i>استكشاف</button>
+ <button type="button" data-go="profile"><i data-icon="user" aria-hidden="true"></i>ملفي</button>
+ <button type="button" data-go="account"><i data-icon="settings" aria-hidden="true"></i>حسابي</button>
+</nav>
+<footer class="footer"><div class="footer-inner"><span>© LAMMA – لَمّة</span><span>مساحة للأفكار والحوارات.</span></div></footer>
 <div class="modal" id="info-modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" class="icon-btn" id="modal-close" aria-label="إغلاق"><i data-icon="x" aria-hidden="true"></i></button></div><p id="modal-text"></p></div></div>
 <div data-admin-panel data-admin-kit hidden></div>
 <script src="scripts/navigation.js"></script>
