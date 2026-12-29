@@ -32,6 +32,7 @@
 - `scripts/feed.js`
 - `scripts/composer.js`
 - `scripts/search.js`
+- `scripts/topics.js`
 - `scripts/account.js`
 - `scripts/app.js`
 - `scripts/deployors-media.js`
