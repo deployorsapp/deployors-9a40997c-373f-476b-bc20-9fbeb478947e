@@ -1,0 +1,14 @@
+
+(function(){try{
+let mode='signin',email='';const form=document.getElementById('auth-form'),verify=document.getElementById('verify-form'),reset=document.getElementById('reset-form'),note='auth-note';
+window.renderAuth=function(){document.getElementById('signed-in').hidden=!lamma.user;document.getElementById('signed-out').hidden=!!lamma.user};
+function choose(m){mode=m;document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===m));form.hidden=false;verify.hidden=true;reset.hidden=true;document.getElementById('password-field').hidden=m==='forgot';form.elements.password.required=m!=='forgot';form.elements.password.autocomplete=m==='signup'?'new-password':'current-password';document.getElementById('auth-submit').textContent=m==='signin'?'تسجيل الدخول':m==='signup'?'إنشاء حساب':'إرسال رمز الاستعادة';setNote(note,'')}
+document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.authMode)));
+async function run(button,fn){button.disabled=true;setNote(note,'جارٍ التنفيذ…');try{await fn()}catch(e){setNote(note,errorMessage(e),true)}finally{button.disabled=false}}
+form.addEventListener('submit',e=>{e.preventDefault();email=form.elements.email.value.trim();const password=form.elements.password.value;run(document.getElementById('auth-submit'),async()=>{if(mode==='signup'){await Deployors.signUp(email,password);form.hidden=true;verify.hidden=false;setNote(note,'أُرسل رمز التحقق إلى بريدك.')}else if(mode==='forgot'){await Deployors.forgotPassword(email);form.hidden=true;reset.hidden=false;setNote(note,'أُرسل رمز استعادة كلمة المرور.')}else{await Deployors.signIn(email,password);form.elements.password.value='';await refreshData();setNote(note,'تم تسجيل الدخول.')}})});
+verify.addEventListener('submit',e=>{e.preventDefault();run(verify.querySelector('[type=submit]'),async()=>{await Deployors.verifyEmail(email,verify.elements.code.value);verify.reset();form.elements.password.value='';await refreshData();setNote(note,'تم تأكيد الحساب وتسجيل الدخول.')})});
+document.getElementById('resend').addEventListener('click',e=>run(e.currentTarget,async()=>{await Deployors.resendCode(email);setNote(note,'أُعيد إرسال رمز التحقق.')}));
+reset.addEventListener('submit',e=>{e.preventDefault();run(reset.querySelector('[type=submit]'),async()=>{await Deployors.resetPassword(email,reset.elements.code.value,reset.elements.password.value);reset.reset();choose('signin');setNote(note,'تم تعيين كلمة المرور. يمكنك تسجيل الدخول الآن.')})});
+document.getElementById('signout').addEventListener('click',e=>run(e.currentTarget,async()=>{await Deployors.signOut();lamma.user=null;window.profileTarget=null;await refreshData();choose('signin');setNote(note,'تم تسجيل الخروج.')}));
+choose('signin');
+}catch(e){console.error(e)}})();

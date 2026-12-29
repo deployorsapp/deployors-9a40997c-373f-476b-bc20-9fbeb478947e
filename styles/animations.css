@@ -1,0 +1,2 @@
+
+button,a,.panel{transition:color .25s ease,background-color .25s ease,border-color .25s ease,transform .25s ease} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

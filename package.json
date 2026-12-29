@@ -1,0 +1,9 @@
+{
+  "name": "deployors-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LAMMA – لَمّة",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
